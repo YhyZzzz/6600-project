@@ -4,6 +4,12 @@ A DSAN 6600 project investigating whether volatility information from GARCH-fami
 
 **Status:** Check-in 2 baseline implemented and executed. The single [pipeline notebook](scripts/02_lstm_garch_baseline.ipynb) compares LSTM / G-LSTM / GT-LSTM / GET-LSTM models on SPY, with causal preprocessing and held-out evaluation. See [Check-in 2 results and failure analysis](check-in-2.md).
 
+**Check-in 3:** T0 TimesFM 3.0 and T1 G-TimesFM output-head fine-tuning completed on the same frozen SPY snapshot. The original 26-bar experiment has test RMSE 16.8658 / 16.7673 bp; both remain above the CP2 LSTM baseline. See [measured results](check-in-3.md), [fine-tuning implementation](CP3_FINETUNING.md), [executed results notebook](scripts/03_timesfm_comparison.ipynb), and [CP3 environment](CP3_SETUP.md).
+
+**Long-context follow-up:** A matched 26/128/256-bar comparison selected 256 bars using validation MSE. Test RMSE is 16.6820 / 16.5403 bp, improving over the retrained 26-bar controls by 1.16% / 1.37%, while still trailing the simple baselines. See the [long-context experiment and limitations](check-in-3-long-context.md).
+
+**Output adaptation follow-up:** Fixed 256-bar calibration and residual Ridge experiments are complete. T1 Ridge reaches test RMSE 16.405201 bp, only marginally below the baselines with confidence intervals crossing zero. The validation rule selected calibration; T1 calibration collapses to a constant mean. See [results, selection protocol, and limitations](check-in-3-head-improvements.md).
+
 ## Run the baseline
 
 Use **Python 3.12** and a separate environment from the earlier Check-in 1 environment:

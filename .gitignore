@@ -6,8 +6,10 @@ __pycache__/
 .env
 data/
 .venv-*/
+6600.code-workspace
 
 # Local datasets and videos
 data/
 *.parquet
 *.mp4
+
