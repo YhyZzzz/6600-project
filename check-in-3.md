@@ -71,7 +71,7 @@ Two distinctions matter:
 
 ## Files and verification
 
-- [TimesFM implementation notes](CP3_FINETUNING.md) and [executed initial-results notebook](scripts/03_timesfm_comparison.ipynb).
+- [TimesFM setup and training commands](REPRODUCE.md#train-and-evaluate-the-timesfm-extension) and [executed initial-results notebook](scripts/03_timesfm_comparison.ipynb).
 - [Long-context experiment](check-in-3-long-context.md) and [calibration/Ridge experiment](check-in-3-head-improvements.md): detailed settings, checkpoint locations, and reproduction commands.
 - `data/results/check-in-3/`: saved metrics, per-origin predictions, training logs, selection records, and paired intervals.
 

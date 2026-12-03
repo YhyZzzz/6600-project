@@ -34,11 +34,11 @@ Fields are `ts_utc`, `ts_et`, `open`, `high`, `low`, `close`, `volume`, `trade_c
 
 **Provenance caveat.** The script defaults to SIP and adjustment `all`, but the actual invocation, acquisition time, account entitlement, and provider response metadata are absent. These settings cannot be proven from the table alone. Confirm them from the original download log or reacquire with explicit arguments and record a manifest before modeling. Do not silently substitute IEX for SIP.
 
-**Access and usage.** [DATA_ACCESS.md](DATA_ACCESS.md) documents the local snapshot path, downloader command, API credentials, reference links, and instructor access procedure. Alpaca data is provider-controlled market data; no open-data redistribution license was supplied. Keep raw data and secrets out of public Git. Each reader can acquire data with their own authorized account; provide the exact snapshot privately to the instructional team only if the applicable agreement permits it. Confirm access before submission. The notebook and aggregated audit results are available without credentials.
+**Access and usage.** The [data access instructions](REPRODUCE.md#obtain-the-market-data) give the snapshot location, acquisition command and checksum. Alpaca data is provider-controlled market data; no open-data redistribution license was supplied. Keep raw data and secrets out of public Git. Each reader can acquire data with their own authorized account; provide the exact snapshot privately to the instructional team only if the applicable agreement permits it. The notebook and aggregated audit results are available without credentials.
 
 ## 3. Completed audit and EDA
 
-The [executed notebook](notebooks/01_data_audit.ipynb) shows raw head/tail samples, one core-session sample per year, field summaries, calendar coverage, eligible target counts, return summaries, and figures. Generated CSVs and the manifest are in `reports/`.
+The [executed notebook](scripts/01_data_audit.ipynb) shows raw head/tail samples, one core-session sample per year, field summaries, calendar coverage, eligible target counts, return summaries, and figures. Running the audit on the documented snapshot writes CSVs and a manifest to `data/reports/`.
 
 ### Integrity and session coverage
 
@@ -51,7 +51,7 @@ The [executed notebook](notebooks/01_data_audit.ipynb) shows raw head/tail sampl
 | Original timestamps sorted / timezone agreement | Yes / all rows agree |
 | Bars outside calendar core sessions | 99,268 (58.65% of raw rows) |
 | Expected / observed core-session bars | 69,974 / 69,973 |
-| Missing core-session bars | 1, listed in `reports/missing_bars.csv` |
+| Missing core-session bars | 1, displayed in the audit notebook |
 | Expected / observed sessions | 2,701 / 2,701 |
 | Early-close sessions | 21 |
 
@@ -71,11 +71,9 @@ There are 43,893 eligible training-period next-bar returns before sequence and G
 
 Negative returns: 20,585 (46.90%); exact zeros: 873 (1.99%); positive returns: 22,435 (51.11%). The task is regression; these counts contextualize secondary directional accuracy and are not training labels for a separate classifier.
 
-![EDA dashboard](reports/figures/eda_dashboard.png)
+[View the four-panel training dashboard in the executed data audit.](scripts/01_data_audit.ipynb)
 
 The price level changes substantially over the training years, so price-level fit alone would be misleading. The return histogram has heavy tails. Session variability changes over time, and median volume is higher near the open and close than midday. These patterns motivate returns, trailing volatility, and time-of-day features.
-
-![Return dependence](reports/figures/train_acf.png)
 
 At lag one, training return correlation is approximately 0.00865, while squared-return correlation is approximately 0.21455. Pairs are aligned by timestamp within sessions, excluding overnight gaps. This motivates testing variance features; it does not prove directional predictability or establish that GARCH is the best model. Intraday seasonality also contributes to dependence and must be considered.
 
@@ -145,9 +143,9 @@ For the hybrid, add one-step conditional variance and standardized residuals fro
 
 Check-In 2 deliverables: zero-return and ridge baselines; an executed market-only LSTM run; a small causal GARCH-feature experiment; validation metrics and diagnostics. Final work adds matched ablations, seed variation, and held-out evaluation. No baseline or neural training was required or completed at Check-In 1.
 
-## 6. Async progress video
+## 6. Recorded project evidence
 
-Use [VIDEO_SCRIPT.md](VIDEO_SCRIPT.md) to record approximately five minutes showing this report, the actual executed notebook, raw samples, audit tables, and both figures. **Video recording/upload is still pending.** Add the link to README or upload to Canvas. Do not present this script as a completed video.
+The [executed audit notebook](scripts/01_data_audit.ipynb) preserves the data checks and training-period dashboard. The [final demo](README.md#two-minute-demo) shows how to reproduce the output-head comparison locally.
 
 ## References and AI assistance
 
